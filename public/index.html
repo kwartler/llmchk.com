@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- AI assisted with Claude -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>llmfact.com: fact check an AI summary of regression output | A project by Ted Kwartler</title>
+  <meta name="description" content="Give an AI model regression output from R, let it write an executive summary, then check every claim against the numbers. Free, in your browser.">
+  <meta name="author" content="Ted Kwartler">
+  <link rel="canonical" href="https://llmfact.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="llmfact.com">
+  <meta property="og:title" content="llmfact.com: fact check AI summaries of model output">
+  <meta property="og:description" content="An AI writes the executive summary. You check every claim against the regression output.">
+  <meta property="og:url" content="https://llmfact.com/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="dmb-theme.css">
+  <link rel="stylesheet" href="app.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://llmfact.com/#app",
+        "name": "llmfact.com",
+        "url": "https://llmfact.com/",
+        "description": "Give an AI model regression output from R, let it write an executive summary, then check every claim against the numbers.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
+        "dateModified": "2026-12-30",
+        "teaches": ["Interpreting regression output", "Logistic regression", "Fact checking AI writing"],
+        "author": { "@id": "https://tedkwartler.com/#ted" },
+        "creator": { "@id": "https://tedkwartler.com/#ted" }
+      },
+      { "@type": "Person", "@id": "https://tedkwartler.com/#ted", "name": "Ted Kwartler", "url": "https://tedkwartler.com/" },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What mistakes do AI models make when summarizing regression results?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Common ones are treating a coefficient that is not statistically significant as a real effect, describing correlation as cause, reading a logistic regression coefficient as a change in probability instead of log odds, getting units or scale wrong, and ignoring rows dropped for missing values." } },
+          { "@type": "Question", "name": "Is any of my data sent to the model?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Only the text of the model output on the page (the R summary) and the business question are sent, not the underlying data." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="dmb-header">
+    <div class="dmb-header-inner">
+      <div class="dmb-header-row">
+        <div>
+          <p class="kicker">AI insight fact check</p>
+          <h1><span class="grad">llmfact.com</span></h1>
+        </div>
+        <button class="dmb-btn dmb-btn-ghost" id="reset" type="button">Clear and start over</button>
+      </div>
+      <p class="dmb-tagline">The AI writes the executive summary. You check every claim against the numbers.</p>
+      <p class="dmb-byline">A project by <a href="https://tedkwartler.com/" target="_blank" rel="noopener">Ted Kwartler</a></p>
+    </div>
+  </header>
+
+  <main class="dmb-main">
+    <section class="dmb-card">
+      <p class="kicker">01 connect</p>
+      <div id="dmb-access"></div>
+    </section>
+
+    <section class="dmb-card">
+      <p class="kicker">02 the model output</p>
+      <div class="dmb-field">
+        <label for="scenario">Scenario (submit one file for each graded scenario)</label>
+        <select id="scenario"></select>
+      </div>
+      <label for="question">Business question</label>
+      <input type="text" id="question">
+      <div id="fixedOut"><pre id="output" class="pre"></pre></div>
+      <div id="ownOut" hidden>
+        <label for="ownText">Paste the output of summary() from your model in RStudio</label>
+        <textarea id="ownText" class="rout" rows="14"></textarea>
+      </div>
+    </section>
+
+    <section class="dmb-card">
+      <p class="kicker">03 ask for an executive summary</p>
+      <p class="lead">Model: <strong id="modelName">OpenAI GPT-6 Luna</strong>. It sees only the business question and the output above.</p>
+      <details class="peek">
+        <summary>See exactly what the model receives</summary>
+        <pre id="promptPreview" class="pre"></pre>
+      </details>
+      <button class="dmb-btn dmb-btn-wide" id="ask" type="button">Write the executive summary</button>
+      <p id="askStatus" class="dmb-status"></p>
+      <p id="askErr" class="dmb-error" role="alert"></p>
+    </section>
+
+    <section class="dmb-card" id="reviewCard" hidden>
+      <p class="kicker">04 check every claim</p>
+      <p class="lead">Supported: the output backs it up. Wrong: the output contradicts it, so write the correct sentence. Unsupported: the output cannot tell us, so it comes out. Give a reason for each, citing the number you checked.</p>
+      <div id="claims"></div>
+    </section>
+
+    <section class="dmb-card" id="fixedCard" hidden>
+      <p class="kicker">05 corrected summary</p>
+      <p class="lead">Supported claims, plus your corrections. Unsupported claims are left out.</p>
+      <div id="corrected" class="summary"></div>
+    </section>
+
+    <section class="dmb-card" id="submitCard" hidden>
+      <p class="kicker">06 submit</p>
+      <label for="reflection">Reflection: which error would have misled the executive most, and what would they have done because of it?</label>
+      <textarea id="reflection" rows="4"></textarea>
+      <div class="dmb-access-row" style="margin-top:14px">
+        <button class="dmb-btn" id="export" type="button">Download my submission</button>
+      </div>
+      <p id="exportErr" class="dmb-error" role="alert"></p>
+      <p class="dmb-status">Upload the file to Canvas exactly as downloaded. Editing it is an academic integrity violation.</p>
+    </section>
+
+    <section class="dmb-card dmb-about">
+      <p class="kicker">about</p>
+      <h2>About llmfact.com</h2>
+      <p>Large language models are good at turning dense statistical output into fluent prose for executives. Fluent is not the same as correct. llmfact.com hands a model the summary of a regression from R, asks it for an executive summary, and then splits that summary into individual claims so each one can be checked against the numbers it came from.</p>
+      <p>The errors are rarely made up numbers. More often a coefficient that is not statistically significant is described as a real effect, a correlation is described as a cause, a logistic regression coefficient is read as a change in probability, or the rows dropped for missing values are never mentioned. Catching these before a summary reaches a decision maker is a core analytics skill, and it matters more now that the first draft is often written by AI.</p>
+      <h2>FAQ</h2>
+      <details><summary>What mistakes do AI models make when summarizing regression results?</summary><p>Common ones are treating a coefficient that is not statistically significant as a real effect, describing correlation as cause, reading a logistic regression coefficient as a change in probability instead of log odds, getting units or scale wrong, and ignoring rows dropped for missing values.</p></details>
+      <details><summary>Is any of my data sent to the model?</summary><p>Only the text of the model output on the page (the R summary) and the business question are sent, not the underlying data.</p></details>
+    </section>
+  </main>
+
+  <footer class="dmb-footer">
+    <span>This project is created by <a href="https://tedkwartler.com/" target="_blank" rel="noopener">Tedkwartler.com</a></span>
+    <span>&copy; <span id="dmb-year">2027</span> Ted Kwartler</span>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="dmb-kit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
