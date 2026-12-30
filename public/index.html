@@ -4,15 +4,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>llmfact.com: fact check an AI summary of regression output | A project by Ted Kwartler</title>
+  <title>llmchk.com: fact check an AI summary of regression output | A project by Ted Kwartler</title>
   <meta name="description" content="Give an AI model regression output from R, let it write an executive summary, then check every claim against the numbers. Free, in your browser.">
   <meta name="author" content="Ted Kwartler">
-  <link rel="canonical" href="https://llmfact.com/">
+  <link rel="canonical" href="https://llmchk.com/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="llmfact.com">
-  <meta property="og:title" content="llmfact.com: fact check AI summaries of model output">
+  <meta property="og:site_name" content="llmchk.com">
+  <meta property="og:title" content="llmchk.com: fact check AI summaries of model output">
   <meta property="og:description" content="An AI writes the executive summary. You check every claim against the regression output.">
-  <meta property="og:url" content="https://llmfact.com/">
+  <meta property="og:url" content="https://llmchk.com/">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="dmb-theme.css">
   <link rel="stylesheet" href="app.css">
@@ -22,9 +22,9 @@
     "@graph": [
       {
         "@type": "WebApplication",
-        "@id": "https://llmfact.com/#app",
-        "name": "llmfact.com",
-        "url": "https://llmfact.com/",
+        "@id": "https://llmchk.com/#app",
+        "name": "llmchk.com",
+        "url": "https://llmchk.com/",
         "description": "Give an AI model regression output from R, let it write an executive summary, then check every claim against the numbers.",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Any (web browser)",
@@ -54,7 +54,7 @@
       <div class="dmb-header-row">
         <div>
           <p class="kicker">AI insight fact check</p>
-          <h1><span class="grad">llmfact.com</span></h1>
+          <h1><span class="grad">llmchk.com</span></h1>
         </div>
         <button class="dmb-btn dmb-btn-ghost" id="reset" type="button">Clear and start over</button>
       </div>
@@ -121,8 +121,8 @@
 
     <section class="dmb-card dmb-about">
       <p class="kicker">about</p>
-      <h2>About llmfact.com</h2>
-      <p>Large language models are good at turning dense statistical output into fluent prose for executives. Fluent is not the same as correct. llmfact.com hands a model the summary of a regression from R, asks it for an executive summary, and then splits that summary into individual claims so each one can be checked against the numbers it came from.</p>
+      <h2>About llmchk.com</h2>
+      <p>Large language models are good at turning dense statistical output into fluent prose for executives. Fluent is not the same as correct. llmchk.com hands a model the summary of a regression from R, asks it for an executive summary, and then splits that summary into individual claims so each one can be checked against the numbers it came from.</p>
       <p>The errors are rarely made up numbers. More often a coefficient that is not statistically significant is described as a real effect, a correlation is described as a cause, a logistic regression coefficient is read as a change in probability, or the rows dropped for missing values are never mentioned. Catching these before a summary reaches a decision maker is a core analytics skill, and it matters more now that the first draft is often written by AI.</p>
       <h2>FAQ</h2>
       <details><summary>What mistakes do AI models make when summarizing regression results?</summary><p>Common ones are treating a coefficient that is not statistically significant as a real effect, describing correlation as cause, reading a logistic regression coefficient as a change in probability instead of log odds, getting units or scale wrong, and ignoring rows dropped for missing values.</p></details>
