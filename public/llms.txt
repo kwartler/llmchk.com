@@ -2,7 +2,7 @@
 
 > Give an AI model regression output from R, let it write an executive summary, then check every claim against the numbers.
 
-Built by [Ted Kwartler](https://tedkwartler.com/), a data scientist, executive and Harvard Extension School instructor. Free to use in a web browser.
+Built by [Ted Kwartler](https://tedkwartler.com/), an AI executive and data scientist who teaches graduate analytics courses at Harvard Extension School and has written books on text mining and sports analytics. Free to use in a web browser.
 
 ## How it works
 - Choose a linear or logistic regression example, shown with a data summary, preprocessing steps and the model output.
@@ -15,4 +15,4 @@ Built by [Ted Kwartler](https://tedkwartler.com/), a data scientist, executive a
 
 ## Links
 - [App](https://llmchk.com/): the tool, with an About section and FAQ
-- [Ted Kwartler](https://tedkwartler.com/): author, data scientist and executive
+- [Ted Kwartler](https://tedkwartler.com/): author, AI executive and data scientist
