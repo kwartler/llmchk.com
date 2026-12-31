@@ -34,12 +34,12 @@
         "author": { "@id": "https://tedkwartler.com/#ted" },
         "creator": { "@id": "https://tedkwartler.com/#ted" }
       },
-      { "@type": "Person", "@id": "https://tedkwartler.com/#ted", "name": "Ted Kwartler", "url": "https://tedkwartler.com/" },
+      { "@type": "Person", "@id": "https://tedkwartler.com/#ted", "name": "Ted Kwartler", "url": "https://tedkwartler.com/", "jobTitle": "Data scientist and executive", "knowsAbout": ["Data science", "Machine learning", "Generative AI", "Text mining", "R programming", "Analytics leadership"] },
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "What mistakes do AI models make when summarizing regression results?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Common ones are treating a coefficient that is not statistically significant as a real effect, describing correlation as cause, reading a logistic regression coefficient as a change in probability instead of log odds, getting units or scale wrong, and ignoring rows dropped for missing values." } },
+          { "@type": "Question", "name": "Why fact check an AI summary of model output?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Language models write fluently and confidently, so a sentence that says more than the numbers support reads just as well as a correct one. The reliable check is to compare each claim with the output it came from before it reaches a decision maker." } },
           { "@type": "Question", "name": "Is any of my data sent to the model?",
             "acceptedAnswer": { "@type": "Answer", "text": "Only the text of the model output on the page (the R summary) and the business question are sent, not the underlying data." } }
         ]
@@ -125,9 +125,10 @@
       <p class="kicker">about</p>
       <h2>About llmchk.com</h2>
       <p>Large language models are good at turning dense statistical output into fluent prose for executives. Fluent is not the same as correct. llmchk.com hands a model the summary of a regression from R, asks it for an executive summary, and then splits that summary into individual claims so each one can be checked against the numbers it came from.</p>
-      <p>The errors are rarely made up numbers. More often a coefficient that is not statistically significant is described as a real effect, a correlation is described as a cause, a logistic regression coefficient is read as a change in probability, or the rows dropped for missing values are never mentioned. Catching these before a summary reaches a decision maker is a core analytics skill, and it matters more now that the first draft is often written by AI.</p>
+      <p>Fluent is not the same as correct. A summary can sound decisive and still say more than the numbers support, and an executive may act on that sentence without ever seeing the output behind it. Checking each claim against its source is a core analytics skill, and it matters more now that the first draft is often written by AI.</p>
+      <p>llmchk.com is built by <a href="https://tedkwartler.com/" target="_blank" rel="noopener">Ted Kwartler</a>, a data scientist and executive who has spent more than fifteen years applying R, text mining and machine learning to business problems, and who teaches data mining and generative AI to graduate students and executives.</p>
       <h2>FAQ</h2>
-      <details><summary>What mistakes do AI models make when summarizing regression results?</summary><p>Common ones are treating a coefficient that is not statistically significant as a real effect, describing correlation as cause, reading a logistic regression coefficient as a change in probability instead of log odds, getting units or scale wrong, and ignoring rows dropped for missing values.</p></details>
+      <details><summary>Why fact check an AI summary of model output?</summary><p>Language models write fluently and confidently, so a sentence that says more than the numbers support reads just as well as a correct one. The reliable check is to compare each claim with the output it came from before it reaches a decision maker.</p></details>
       <details><summary>Is any of my data sent to the model?</summary><p>Only the text of the model output on the page (the R summary) and the business question are sent, not the underlying data.</p></details>
     </section>
   </main>
