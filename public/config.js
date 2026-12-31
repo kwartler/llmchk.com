@@ -10,10 +10,10 @@ window.FACT_CONFIG = {
   // Graded scenarios use fixed R output (one JSON each). "own" lets students paste their own (optional).
   scenarios: [
     { id: "retail", label: "Retail orders: linear regression", file: "data/retail_lm.txt",
-      ask: "The VP of Merchandising asks: what drives the size of an order, and where should we focus?" },
+      ask: "The VP of Merchandising asks: what drives the size of an order, and where should we focus? Treat p < 0.05 as statistically significant." },
     { id: "bank", label: "Bank loans: logistic regression", file: "data/bank_glm.txt",
-      ask: "The Chief Risk Officer asks: what predicts whether a personal loan defaults, and what should we change in approvals?" },
+      ask: "The Chief Risk Officer asks: what predicts whether a personal loan defaults, and what should we change in approvals? Treat p < 0.05 as statistically significant." },
     { id: "own", label: "My own R output (optional)", file: "",
-      ask: "Write the business question your model answers." }
+      ask: "Write the business question your model answers. Treat p < 0.05 as statistically significant." }
   ]
 };
