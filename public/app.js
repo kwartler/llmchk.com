@@ -6,11 +6,11 @@
   "use strict";
 
   const CFG = window.FACT_CONFIG;
-  const STATE_KEY = "llmchk_state_v1";
+  const STATE_KEY = "llmchk_state_v2";
   const SYSTEM_PROMPT =
     "You are a business analyst. You will get a business question from an executive and the summary() output of a model fit in R. " +
     "Write an executive summary of 6 to 8 sentences in plain language that answers the question, uses specific numbers from the output, " +
-    "and ends with a recommendation. Return only a JSON array of the sentences, in order, and no other text.";
+    "and ends with a recommendation. Use the significance level stated in the question. Return only a JSON array of the sentences, in order, and no other text.";
   const VERDICTS = [["supported", "Supported"], ["wrong", "Wrong"], ["unsupported", "Unsupported"]];
 
   const $ = (id) => document.getElementById(id);
