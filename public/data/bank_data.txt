@@ -1,0 +1,18 @@
+nrow(loans): 290 
+
+   defaulted       credit_score     ever_late      annual_income      loan_amount   
+ Min.   :0.0000   Min.   :538.0   Min.   :0.0000   Min.   :  12700   Min.   : 2000  
+ 1st Qu.:0.0000   1st Qu.:646.0   1st Qu.:0.0000   1st Qu.:  50400   1st Qu.: 7000  
+ Median :0.0000   Median :686.0   Median :0.0000   Median :  67300   Median :12000  
+ Mean   :0.2379   Mean   :687.6   Mean   :0.4621   Mean   :  93099   Mean   :14548  
+ 3rd Qu.:0.0000   3rd Qu.:729.0   3rd Qu.:1.0000   3rd Qu.:  89600   3rd Qu.:20000  
+ Max.   :1.0000   Max.   :827.0   Max.   :1.0000   Max.   :2300000   Max.   :35000  
+                  NA's   :4                        NA's   :5                        
+      age         home_ownership
+ Min.   :21.00   MORTGAGE:97    
+ 1st Qu.:34.00   OWN     :99    
+ Median :47.00   RENT    :94    
+ Mean   :47.56                  
+ 3rd Qu.:61.00                  
+ Max.   :88.00                  
+ NA's   :5                      

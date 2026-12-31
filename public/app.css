@@ -19,5 +19,7 @@ details.peek .pre { white-space: pre-wrap; }
 .choice button.on.v-wrong { background: var(--danger); color: #160606; border-color: var(--danger); }
 .choice button.on.v-unsupported { background: var(--amber); color: #160e02; border-color: var(--amber); }
 .claim input { width: 100%; margin-top: 8px; font-size: 14px; }
+.blockhead { font-size: 14px; color: var(--muted); margin: 16px 0 0; font-weight: 600; }
+.pre.wrap { white-space: pre-wrap; }
 .summary { white-space: pre-wrap; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
 #question { width: 100%; }

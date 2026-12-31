@@ -77,7 +77,14 @@
       </div>
       <label for="question">Business question</label>
       <input type="text" id="question">
-      <div id="fixedOut"><pre id="output" class="pre"></pre></div>
+      <div id="fixedOut">
+        <h3 class="blockhead">Data summary (R)</h3>
+        <pre id="dataSum" class="pre"></pre>
+        <h3 class="blockhead">Data preprocessing steps</h3>
+        <pre id="steps" class="pre wrap"></pre>
+        <h3 class="blockhead">Model output (R)</h3>
+        <pre id="output" class="pre"></pre>
+      </div>
       <div id="ownOut" hidden>
         <label for="ownText">Paste the output of summary() from your model in RStudio</label>
         <textarea id="ownText" class="rout" rows="14"></textarea>
@@ -86,7 +93,7 @@
 
     <section class="dmb-card">
       <p class="kicker">03 ask for an executive summary</p>
-      <p class="lead">Model: <strong id="modelName">OpenAI GPT-6 Luna</strong>. It sees only the business question and the output above.</p>
+      <p class="lead">Model: <strong id="modelName">OpenAI GPT-6 Luna</strong>. It sees the business question and everything in section 02.</p>
       <details class="peek">
         <summary>See exactly what the model receives</summary>
         <pre id="promptPreview" class="pre"></pre>
@@ -98,18 +105,12 @@
 
     <section class="dmb-card" id="reviewCard" hidden>
       <p class="kicker">04 check every claim</p>
-      <p class="lead">Supported: the output backs it up. Wrong: the output contradicts it, so write the correct sentence. Unsupported: the output cannot tell us, so it comes out. Give a reason for each, citing the number you checked. Judge significance at p &lt; 0.05, as the business question states.</p>
+      <p class="lead">Supported: section 02 backs it up. Wrong: section 02 contradicts it, so write the correct sentence. Unsupported: section 02 cannot tell us, so it comes out. Give a reason for each, citing the number you checked. Judge significance at p &lt; 0.05, as the business question states.</p>
       <div id="claims"></div>
     </section>
 
-    <section class="dmb-card" id="fixedCard" hidden>
-      <p class="kicker">05 corrected summary</p>
-      <p class="lead">Supported claims, plus your corrections. Unsupported claims are left out.</p>
-      <div id="corrected" class="summary"></div>
-    </section>
-
     <section class="dmb-card" id="submitCard" hidden>
-      <p class="kicker">06 submit</p>
+      <p class="kicker">05 submit</p>
       <label for="reflection">Reflection: which error would have misled the executive most, and what would they have done because of it?</label>
       <textarea id="reflection" rows="4"></textarea>
       <div class="dmb-access-row" style="margin-top:14px">

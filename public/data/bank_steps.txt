@@ -1,0 +1,9 @@
+1. Removed 6 exact duplicate rows (296 rows to 290).
+2. Converted annual_income to numbers: removed "$" and commas, and "85k" became 85000. 5 blank incomes stay NA.
+3. Set ages under 18 (data errors) and the code 999 to NA. Ages 76 to 88 are real and kept.
+4. Set credit_score 0 (score never pulled) to NA and corrected the typo 7150 to 715.
+5. Converted loan_amount to numbers.
+6. Created ever_late: 1 if months_since_delinquency has a value, 0 if blank (never late).
+7. Coded defaulted as 1 (1, Yes, Y, TRUE) or 0 (0, No, N, FALSE).
+8. Standardized home_ownership to MORTGAGE, OWN, RENT.
+9. Fit the logistic regression. glm() dropped every loan with any NA in the model columns (14 loans, 276 used).

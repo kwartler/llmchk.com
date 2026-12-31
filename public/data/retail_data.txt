@@ -1,0 +1,10 @@
+nrow(orders): 285 
+
+  order_total       product_category    quantity        discount        state    shipping_days   
+ Min.   :  10.45   Decor    :59      Min.   :1.000   Min.   :0.00000   CT  :49   Min.   : 2.000  
+ 1st Qu.: 123.16   Furniture:54      1st Qu.:1.000   1st Qu.:0.00000   MA  :47   1st Qu.: 3.000  
+ Median : 258.68   Kitchen  :52      Median :2.000   Median :0.00000   NH  :49   Median : 5.000  
+ Mean   : 539.71   Lighting :71      Mean   :1.874   Mean   :0.07158   NY  :44   Mean   : 5.519  
+ 3rd Qu.: 732.57   Outdoor  :49      3rd Qu.:2.000   3rd Qu.:0.15000   RI  :45   3rd Qu.: 8.000  
+ Max.   :4135.44                     Max.   :4.000   Max.   :0.20000   VT  :39   Max.   :10.000  
+                                                                       NA's:12   NA's   :17      

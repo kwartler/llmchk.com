@@ -1,0 +1,9 @@
+1. Removed 9 exact duplicate rows (294 rows to 285).
+2. Standardized product_category spelling and case into 5 categories: Decor, Furniture, Kitchen, Lighting, Outdoor.
+3. Standardized state to two-letter codes (CT, MA, NH, NY, RI, VT). 12 blank states set to NA.
+4. Converted quantity words to numbers ("one" to 1) and made negative quantities positive.
+5. Converted discount to a fraction: 15, "15%" and 0.15 all become 0.15.
+6. Converted unit_price to numbers by removing "$" and commas.
+7. Recomputed order_total as unit_price x quantity x (1 - discount).
+8. Set the shipping_days code 999 to NA. 17 orders have no shipping_days.
+9. Fit the regression. lm() dropped every order with any NA in the model columns (29 orders, 256 used).

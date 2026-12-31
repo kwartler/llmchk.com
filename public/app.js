@@ -8,8 +8,9 @@
   const CFG = window.FACT_CONFIG;
   const STATE_KEY = "llmchk_state_v2";
   const SYSTEM_PROMPT =
-    "You are a business analyst. You will get a business question from an executive and the summary() output of a model fit in R. " +
-    "Write an executive summary of 6 to 8 sentences in plain language that answers the question, uses specific numbers from the output, " +
+    "You are a business analyst. You will get a business question from an executive, a summary of the data, the preprocessing steps, and the summary() output of a model fit in R. " +
+    "The executive wants a decisive answer in plain business language, with no statistical jargon or hedging. " +
+    "Write an executive summary of 6 to 8 sentences that answers the question, uses specific numbers, " +
     "and ends with a recommendation. Use the significance level stated in the question. Return only a JSON array of the sentences, in order, and no other text.";
   const VERDICTS = [["supported", "Supported"], ["wrong", "Wrong"], ["unsupported", "Unsupported"]];
 
@@ -17,7 +18,7 @@
   let store = freshStore();
   let sc = CFG.scenarios[0];
   let app = store.work[sc.id];
-  const outputs = {};
+  const outputs = {}, dataSums = {}, stepLists = {};
 
   function freshWork(s) { return { question: s.ask, own: "", claims: [], reflection: "", raw: "" }; }
   function freshStore() {
@@ -40,7 +41,11 @@
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
   function rOutput() { return sc.id === "own" ? app.own : (outputs[sc.id] || ""); }
-  function userMessage() { return "Business question: " + app.question + "\n\nR output:\n" + rOutput(); }
+  function userMessage() {
+    if (sc.id === "own") return "Business question: " + app.question + "\n\nModel output (R):\n" + rOutput();
+    return "Business question: " + app.question + "\n\nData summary (R):\n" + (dataSums[sc.id] || "") +
+      "\n\nData preprocessing steps:\n" + (stepLists[sc.id] || "") + "\n\nModel output (R):\n" + rOutput();
+  }
 
   // ---------- page ----------
   function renderInput() {
@@ -48,6 +53,8 @@
     $("fixedOut").hidden = sc.id === "own";
     $("ownOut").hidden = sc.id !== "own";
     $("output").textContent = outputs[sc.id] || "";
+    $("dataSum").textContent = dataSums[sc.id] || "";
+    $("steps").textContent = stepLists[sc.id] || "";
     $("ownText").value = app.own;
     $("modelName").textContent = CFG.modelLabel;
     $("promptPreview").textContent = "SYSTEM PROMPT\n" + SYSTEM_PROMPT + "\n\nUSER MESSAGE\n" + userMessage();
@@ -68,26 +75,18 @@
       app.claims[Number(inp.dataset.r)].reason = inp.value; save();
     }));
     $("claims").querySelectorAll("input[data-c]").forEach(inp => inp.addEventListener("input", () => {
-      app.claims[Number(inp.dataset.c)].correction = inp.value; save(); renderCorrected();
+      app.claims[Number(inp.dataset.c)].correction = inp.value; save();
     }));
   }
 
-  function correctedText() {
-    return app.claims.map(c => c.verdict === "supported" ? c.text : c.verdict === "wrong" ? c.correction.trim() : "")
-      .filter(t => t).join(" ");
-  }
-
-  function renderCorrected() {
-    const any = app.claims.some(c => c.verdict);
-    $("fixedCard").hidden = !any;
-    $("submitCard").hidden = !any;
-    if (any) $("corrected").textContent = correctedText();
+  function renderSubmit() {
+    $("submitCard").hidden = !app.claims.some(c => c.verdict);
   }
 
   function render() {
     renderInput();
     renderClaims();
-    renderCorrected();
+    renderSubmit();
     $("reflection").value = app.reflection || "";
   }
 
@@ -146,10 +145,11 @@
         scenario: sc.id,
         model: CFG.model,
         business_question: app.question,
+        data_summary: sc.id === "own" ? null : dataSums[sc.id],
+        preprocessing_steps: sc.id === "own" ? null : stepLists[sc.id],
         r_output: rOutput(),
         model_raw_reply: app.raw,
         claims: app.claims.map(c => ({ n: c.n, text: c.text, verdict: c.verdict, reason: c.reason, correction: c.correction || null })),
-        corrected_summary: correctedText()
       }
     });
   }
@@ -185,7 +185,11 @@
     wire();
     for (const s of CFG.scenarios) {
       if (!s.file) continue;
-      try { outputs[s.id] = await (await fetch(s.file)).text(); } catch (e) { outputs[s.id] = ""; }
+      try {
+        outputs[s.id] = await (await fetch(s.file)).text();
+        dataSums[s.id] = await (await fetch(s.dataFile)).text();
+        stepLists[s.id] = await (await fetch(s.stepsFile)).text();
+      } catch (e) { outputs[s.id] = outputs[s.id] || ""; }
     }
     useScenario(store.current);
     $("scenario").value = sc.id;

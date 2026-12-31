@@ -5,28 +5,28 @@ lm(formula = order_total ~ product_category + quantity + discount +
 
 Residuals:
      Min       1Q   Median       3Q      Max 
--1084.82  -205.60    16.55   157.23  2398.57 
+-1078.52  -200.31    17.42   161.53  2395.42 
 
 Coefficients:
                           Estimate Std. Error t value Pr(>|t|)    
-(Intercept)               -207.548    124.825  -1.663   0.0977 .  
-product_categoryFurniture 1145.144     92.093  12.435  < 2e-16 ***
-product_categoryKitchen     99.208     92.292   1.075   0.2835    
-product_categoryLighting   134.248     88.096   1.524   0.1289    
-product_categoryOutdoor    656.643     95.422   6.881 5.21e-11 ***
-quantity                   277.160     27.672  10.016  < 2e-16 ***
-discount                  -205.134    360.167  -0.570   0.5695    
-stateMA                   -102.477     96.348  -1.064   0.2886    
-stateNH                   -119.145     96.015  -1.241   0.2159    
-stateNY                     35.447     99.339   0.357   0.7215    
-stateRI                     25.995     98.259   0.265   0.7916    
-stateVT                      1.356    101.675   0.013   0.9894    
-shipping_days              -19.399     11.992  -1.618   0.1071    
+(Intercept)               -203.033    122.359  -1.659   0.0983 .  
+product_categoryFurniture 1157.258     89.235  12.969  < 2e-16 ***
+product_categoryKitchen    109.397     89.331   1.225   0.2219    
+product_categoryLighting   146.573     84.710   1.730   0.0848 .  
+product_categoryOutdoor    670.013     92.305   7.259 5.25e-12 ***
+quantity                   272.560     27.132  10.046  < 2e-16 ***
+discount                  -263.241    352.934  -0.746   0.4565    
+stateMA                   -112.198     95.177  -1.179   0.2396    
+stateNH                   -119.480     95.301  -1.254   0.2111    
+stateNY                     33.291     97.979   0.340   0.7343    
+stateRI                     29.904     96.053   0.311   0.7558    
+stateVT                     -3.147     99.997  -0.031   0.9749    
+shipping_days              -19.654     11.830  -1.661   0.0979 .  
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 446.6 on 238 degrees of freedom
-  (34 observations deleted due to missingness)
-Multiple R-squared:  0.5981,	Adjusted R-squared:  0.5778 
-F-statistic: 29.51 on 12 and 238 DF,  p-value: < 2.2e-16
+Residual standard error: 443.4 on 243 degrees of freedom
+  (29 observations deleted due to missingness)
+Multiple R-squared:  0.5988,	Adjusted R-squared:  0.579 
+F-statistic: 30.23 on 12 and 243 DF,  p-value: < 2.2e-16
 
