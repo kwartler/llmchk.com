@@ -1,0 +1,18 @@
+nrow(bookings): 290 
+
+   cancelled      lead_time_days   ever_cancelled   booking_value       guest_age     room_type  
+ Min.   :0.0000   Min.   :  0.00   Min.   :0.0000   Min.   :  140.0   Min.   :21.00   KING :154  
+ 1st Qu.:0.0000   1st Qu.: 12.25   1st Qu.:0.0000   1st Qu.:  340.0   1st Qu.:34.00   QUEEN:110  
+ Median :0.0000   Median : 33.00   Median :0.0000   Median :  480.0   Median :47.00   SUITE: 26  
+ Mean   :0.2759   Mean   : 46.24   Mean   :0.3069   Mean   :  903.1   Mean   :47.68              
+ 3rd Qu.:1.0000   3rd Qu.: 60.75   3rd Qu.:1.0000   3rd Qu.:  890.0   3rd Qu.:61.00              
+ Max.   :1.0000   Max.   :365.00   Max.   :1.0000   Max.   :24600.0   Max.   :89.00              
+                  NA's   :4                         NA's   :5         NA's   :5                  
+ booking_channel
+ DIRECT:144     
+ OTA   :116     
+ PHONE : 22     
+ NA's  :  8     
+                
+                
+                

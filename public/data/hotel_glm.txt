@@ -1,0 +1,29 @@
+
+Call:
+glm(formula = cancelled ~ lead_time_days + ever_cancelled + booking_value + 
+    guest_age + room_type + booking_channel, family = binomial, 
+    data = b)
+
+Coefficients:
+                       Estimate Std. Error z value Pr(>|z|)   
+(Intercept)          -1.9265366  0.5937049  -3.245  0.00117 **
+lead_time_days        0.0096649  0.0031310   3.087  0.00202 **
+ever_cancelled        0.9607800  0.3013245   3.189  0.00143 **
+booking_value        -0.0004130  0.0003695  -1.118  0.26376   
+guest_age             0.0026131  0.0092908   0.281  0.77851   
+room_typeQUEEN        0.2982621  0.3104849   0.961  0.33674   
+room_typeSUITE        0.4217385  0.5592743   0.754  0.45080   
+booking_channelOTA    0.2853928  0.3043675   0.938  0.34842   
+booking_channelPHONE  0.0300728  0.5810249   0.052  0.95872   
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 314.53  on 268  degrees of freedom
+Residual deviance: 286.51  on 260  degrees of freedom
+  (21 observations deleted due to missingness)
+AIC: 304.51
+
+Number of Fisher Scoring iterations: 7
+

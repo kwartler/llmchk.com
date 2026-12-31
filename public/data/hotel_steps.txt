@@ -1,0 +1,9 @@
+1. Removed 6 exact duplicate rows (296 rows to 290).
+2. Converted booking_value to numbers: removed "$" and commas, and "1.2k" became 1200. 5 blank values stay NA.
+3. Set guest ages under 18 (data errors) and the code 999 to NA. Ages 76 to 89 are real and kept.
+4. Set lead_time_days of -1 (not recorded) to NA and corrected the typo 3650 to 365.
+5. Converted nights to numbers ("2 nights" became 2).
+6. Created ever_cancelled: 1 if days_since_last_cancellation has a value, 0 if blank (never cancelled before).
+7. Coded cancelled as 1 (1, Yes, Y, TRUE) or 0 (0, No, N, FALSE).
+8. Standardized room_type to KING, QUEEN, SUITE and booking_channel to DIRECT, OTA (Expedia, Booking.com), PHONE. 8 blank channels set to NA.
+9. Fit the logistic regression. glm() dropped every booking with any NA in the model columns (21 bookings, 269 used).

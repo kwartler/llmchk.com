@@ -7,6 +7,6 @@ Learning goals:
 1. Fluent AI summaries of model output can say more than the numbers support.
 2. The analyst checks each claim against the numbers and says why.
 
-Scenarios: retail orders (linear regression) and bank loans (logistic regression), both fit on the cleaned Data Doctor files. Each shows an R data summary, the preprocessing steps and the model output, plus an optional "my own output" box. Settings are in `public/config.js`. The API, access codes and budgets come from [SPA-foundation](https://github.com/kwartler/SPA-foundation).
+Scenarios: retail orders (linear regression) and hotel bookings (logistic regression), both fit on the cleaned Data Doctor files. Each shows an R data summary, the preprocessing steps and the model output, plus an optional "my own output" box. Settings are in `public/config.js`. The API, access codes and budgets come from [SPA-foundation](https://github.com/kwartler/SPA-foundation).
 
 Deploy: `npx wrangler deploy`

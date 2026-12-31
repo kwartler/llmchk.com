@@ -6,7 +6,7 @@
   "use strict";
 
   const CFG = window.FACT_CONFIG;
-  const STATE_KEY = "llmchk_state_v2";
+  const STATE_KEY = "llmchk_state_v3";
   const SYSTEM_PROMPT =
     "You are a business analyst. You will get a business question from an executive, a summary of the data, the preprocessing steps, and the summary() output of a model fit in R. " +
     "The executive wants a decisive answer in plain business language, with no statistical jargon or hedging. " +
